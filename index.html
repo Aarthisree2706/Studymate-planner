@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate - Study Planner</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f7fc;
+  color: #20334d;
+}
+
+header {
+  background: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #dce6f2;
+}
+
+.logo {
+  color: #1769d2;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+header span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #718096;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #e0eaf5;
+}
+
+.card p {
+  color: #718096;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  color: #1769d2;
+  font-size: 27px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px #e0eaf5;
+}
+
+.panel h2 {
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #d4e1f0;
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 0;
+}
+
+#taskInput {
+  flex: 1;
+}
+
+button {
+  background: #1769d2;
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0d4fa8;
+}
+
+.task {
+  background: #f5f9ff;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 100px;
+  overflow-wrap: anywhere;
+}
+
+.task-info small {
+  display: block;
+  color: #718096;
+  margin-top: 6px;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #8492a6;
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.task-actions button {
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.delete {
+  background: #e65353;
+}
+
+.progress-bg {
+  background: #e5edf7;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #2385ee;
+  transition: width .3s;
+}
+
+.progress-text {
+  margin-top: 12px;
+  color: #64748b;
+}
+
+.empty {
+  color: #94a3b8;
+  padding: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8291a5;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 22px;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+
+  .form input, .form select, .form button {
+    width: 100%;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📘 StudyMate</div>
+  <span>YOUR STUDY COMPANION</span>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <h1>Welcome to StudyMate 👋</h1>
+    <p>Plan your day. Complete your goals. Keep learning!</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <p>📚 Total Tasks</p>
+      <h2 id="total">0</h2>
+    </div>
+
+    <div class="card">
+      <p>✅ Completed</p>
+      <h2 id="completed">0</h2>
+    </div>
+
+    <div class="card">
+      <p>⏳ Pending</p>
+      <h2 id="pending">0</h2>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📊 Your Progress</h2>
+    <div class="progress-bg">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="progress-text" id="progressText">
+      0% completed
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>➕ Add New Task</h2>
+
+    <div class="form">
+      <input id="taskInput"
+        placeholder="What do you want to study?">
+
+      <select id="priority">
+        <option value="High">High Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
+
+      <button onclick="addTask()">Add Task</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📝 My Study Tasks</h2>
+    <div id="taskList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🌟 Daily Motivation</h2>
+    <p>Small progress every day leads to big achievements!</p>
+  </section>
+
+</div>
+
+<footer>
+  Made with ❤️ for students | StudyMate
+</footer>
+
+<script>
+
+let tasks = [];
+
+try {
+  tasks = JSON.parse(
+    localStorage.getItem("studymate_tasks")
+  ) || [];
+} catch (error) {
+  tasks = [];
+}
+
+function saveTasks() {
+  localStorage.setItem(
+    "studymate_tasks",
+    JSON.stringify(tasks)
+  );
+}
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let name = input.value.trim();
+
+  if (name === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  let priority =
+    document.getElementById("priority").value;
+
+  tasks.push({
+    name: name,
+    priority: priority,
+    done: false
+  });
+
+  input.value = "";
+  saveTasks();
+  displayTasks();
+}
+
+function completeTask(index) {
+  tasks[index].done = !tasks[index].done;
+  saveTasks();
+  displayTasks();
+}
+
+function deleteTask(index) {
+  if (confirm("Delete this task?")) {
+    tasks.splice(index, 1);
+    saveTasks();
+    displayTasks();
+  }
+}
+
+function displayTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  if (tasks.length === 0) {
+    list.innerHTML =
+      '<p class="empty">No tasks yet. Add your first study task!</p>';
+  }
+
+  tasks.forEach((task, index) => {
+    let item = document.createElement("div");
+    item.className = "task";
+
+    let info = document.createElement("div");
+    info.className = "task-info";
+
+    let name = document.createElement("strong");
+    name.textContent = task.name;
+
+    if (task.done) {
+      name.classList.add("completed");
+    }
+
+    let details = document.createElement("small");
+    details.textContent =
+      "Priority: " + task.priority +
+      " | " + (task.done ? "Completed" : "Pending");
+
+    info.appendChild(name);
+    info.appendChild(details);
+
+    let actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    let complete = document.createElement("button");
+    complete.textContent =
+      task.done ? "Undo" : "Complete";
+    complete.onclick = () => completeTask(index);
+
+    let remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.className = "delete";
+    remove.onclick = () => deleteTask(index);
+
+    actions.appendChild(complete);
+    actions.appendChild(remove);
+
+    item.appendChild(info);
+    item.appendChild(actions);
+
+    list.appendChild(item);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  let total = tasks.length;
+
+  let completed =
+    tasks.filter(task => task.done).length;
+
+  let pending = total - completed;
+
+  let percentage = total === 0
+    ? 0
+    : Math.round((completed / total) * 100);
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("completed").textContent = completed;
+  document.getElementById("pending").textContent = pending;
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    percentage + "% completed";
+}
+
+displayTasks();
+
+</script>
+
+</body>
+</html>
