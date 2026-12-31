@@ -11,3 +11,7 @@ StudyMate is a Python-based study planner.
 ## Language
 Python# Studymate-planner
 A Python-based smart study planner
+
+## Live Website
+
+[Open StudyMate Website](https://aarthisree2706.github.io/Studymate-planner/)
